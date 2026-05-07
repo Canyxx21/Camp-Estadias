@@ -6,8 +6,13 @@ export const routes: Routes = [
     loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
   },
   {
+    // Cuando la ruta esté vacía, redirigir a los productos
     path: '',
-    redirectTo: 'home',
+    redirectTo: 'products',
     pathMatch: 'full',
   },
+  {
+    path: 'products',
+    loadComponent: () => import('./modules/products/products.page').then( m => m.ProductsPage)
+  }
 ];
