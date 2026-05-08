@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Entradas de Almacén</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
+    
+    <ion-card style="width: 100%; max-width: 500px;">
+      <ion-card-header>
+        <ion-card-title>Registrar Nueva Mercancía</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <form [formGroup]="restockForm" (ngSubmit)="onRestock()">
+          
+          <ion-select formControlName="product" label="Selecciona el producto" labelPlacement="floating" fill="solid" class="ion-margin-bottom">
+            @for (product of products$ | async; track product.id) {
+              <ion-select-option [value]="product">
+                {{ product.name }} (Stock actual: {{ product.stock }})
+              </ion-select-option>
+            }
+          </ion-select>
+          
+          <ion-input formControlName="quantity" type="number" label="Cantidad que ingresa" labelPlacement="floating" fill="solid" class="ion-margin-bottom"></ion-input>
+          
+          <ion-button expand="block" type="submit" [disabled]="!restockForm.valid" color="tertiary">
+            Sumar al Inventario
+          </ion-button>
+          
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

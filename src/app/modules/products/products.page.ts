@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { 
-  IonContent, IonHeader, IonIcon, IonTitle, IonToolbar, IonItem, IonButton, 
+  IonContent, IonHeader, IonIcon, IonTitle, IonToolbar, IonItem, IonButtons, IonButton,IonMenuButton,
   IonList, IonLabel, IonCard, IonCardHeader, IonCardTitle, IonCardContent, 
   IonInput, IonSelect, IonSelectOption 
 } from '@ionic/angular/standalone';
@@ -18,9 +18,9 @@ import { createOutline, trashOutline } from 'ionicons/icons';
   styleUrls: ['./products.page.scss'],
   standalone: true,
   imports: [
-    IonIcon, IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonButton,
+    IonIcon, IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonButtons, IonButton,IonMenuButton,
     IonList, IonLabel, IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-    IonInput, IonSelect, IonSelectOption, CommonModule, FormsModule, ReactiveFormsModule
+    IonInput, IonSelect, IonSelectOption, CommonModule, FormsModule, ReactiveFormsModule, IonButtons, IonMenuButton
   ]
 })
 export class ProductsPage implements OnInit {

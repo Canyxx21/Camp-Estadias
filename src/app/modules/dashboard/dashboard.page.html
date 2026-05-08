@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Resumen del Campamento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light">
+  
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <ion-card color="tertiary">
+          <ion-card-content style="text-align: center;">
+            <ion-icon name="pricetag-outline" style="font-size: 3rem;"></ion-icon>
+            <h1 style="font-size: 2.5rem; margin: 10px 0;">{{ totalItems$ | async }}</h1>
+            <p style="font-size: 1.2rem;">Productos en Catálogo</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6">
+        <ion-card color="warning">
+          <ion-card-content style="text-align: center;">
+            <ion-icon name="warning-outline" style="font-size: 3rem;"></ion-icon>
+            <h1 style="font-size: 2.5rem; margin: 10px 0;">{{ (lowStockProducts$ | async)?.length || 0 }}</h1>
+            <p style="font-size: 1.2rem;">Artículos con Stock Bajo</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="ion-margin-top">
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title color="danger">
+              <ion-icon name="warning-outline" class="ion-margin-end"></ion-icon>
+              Atención Inmediata Requerida
+            </ion-card-title>
+          </ion-card-header>
+          
+          <ion-list>
+            @for (product of lowStockProducts$ | async; track product.id) {
+              <ion-item>
+                <ion-label>
+                  <h2><strong>{{ product.name }}</strong></h2>
+                  <p>Categoría: {{ product.category }}</p>
+                </ion-label>
+                <ion-badge color="danger" slot="end">
+                  Quedan: {{ product.stock }}
+                </ion-badge>
+              </ion-item>
+            } @empty {
+              <ion-item>
+                <ion-label class="ion-text-center" color="success">
+                  ¡Todo excelente! Ningún producto está por agotarse.
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

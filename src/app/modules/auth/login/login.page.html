@@ -1,0 +1,25 @@
+<ion-content class="ion-padding" color="light">
+  <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
+    
+    <ion-card style="width: 100%; max-width: 400px; padding: 10px;">
+      <ion-card-header>
+        <ion-card-title class="ion-text-center">Camp Store</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+          
+          <ion-input formControlName="email" type="email" label="Correo electrónico" labelPlacement="floating" fill="solid" class="ion-margin-bottom"></ion-input>
+          
+          <ion-input formControlName="password" type="password" label="Contraseña" labelPlacement="floating" fill="solid" class="ion-margin-bottom"></ion-input>
+          
+          <ion-button expand="block" type="submit" [disabled]="!loginForm.valid">
+            Iniciar Sesión
+          </ion-button>
+          
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>
