@@ -1,0 +1,209 @@
+ion-content { --background: #f0f4f2; }
+ion-toolbar {
+  --background: #1a6b4a;
+  --color: #fff;
+}
+.pos-toolbar {
+  --background: #1a6b4a;
+  --color: #fff;
+}
+
+.pos-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  padding: 16px;
+  height: 100%;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.camp-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ion-text-color, #111);
+  margin-bottom: 14px;
+
+  ion-icon { font-size: 17px; color: #1a6b4a; }
+}
+
+.cart-badge {
+  background: #1a6b4a;
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: auto;
+}
+
+// ── Product grid ──────────────────────────────────
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.product-tile {
+  background: var(--ion-background-color, #fff);
+  border: 0.5px solid #d8e8e0;
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.1s;
+
+  &:active { transform: scale(0.96); }
+  &.out-of-stock { opacity: 0.4; pointer-events: none; }
+}
+
+.tile-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+
+  ion-icon { font-size: 22px; }
+
+  &.cat-snacks   { background: #e6f1fb; ion-icon { color: #185fa5; } }
+  &.cat-clothing { background: #faeeda; ion-icon { color: #854f0b; } }
+  &.cat-higiene  { background: #eeedfe; ion-icon { color: #534ab7; } }
+  &.cat-souvenir { background: #e1f5ee; ion-icon { color: #0f6e56; } }
+  &.cat-default  { background: #f1efe8; ion-icon { color: #5f5e5a; } }
+}
+
+.tile-name  { font-size: 13px; font-weight: 500; margin: 0 0 2px; color: var(--ion-text-color); }
+.tile-price { font-size: 14px; font-weight: 600; color: #1a6b4a; margin: 0 0 4px; }
+.tile-stock { font-size: 11px; color: var(--ion-color-medium); &.low { color: #d85a30; font-weight: 600; } }
+
+// ── Cart ──────────────────────────────────────────
+.cart-card {
+  background: var(--ion-background-color, #fff);
+  border-radius: 16px;
+  border: 0.5px solid #d8e8e0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  position: sticky;
+  top: 16px;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 120px;
+}
+
+.cart-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid #e8f0ec;
+}
+
+.cart-info { flex: 1; min-width: 0; }
+.cart-name { font-size: 13px; font-weight: 500; margin: 0; color: var(--ion-text-color); }
+.cart-unit { font-size: 11px; color: var(--ion-color-medium); margin: 0; }
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+
+  ion-icon { font-size: 22px; color: #1a6b4a; }
+}
+
+.qty-num {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+  color: var(--ion-text-color);
+}
+
+.cart-subtotal {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ion-text-color);
+  margin: 0;
+  min-width: 48px;
+  text-align: right;
+}
+
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 0;
+  color: var(--ion-color-medium);
+  opacity: 0.5;
+
+  ion-icon { font-size: 32px; margin-bottom: 6px; }
+  p { font-size: 13px; margin: 0; }
+}
+
+.cart-footer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #d8e8e0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.total-label  { font-size: 13px; color: var(--ion-color-medium); }
+.total-amount { font-size: 22px; font-weight: 600; color: #1a6b4a; }
+
+.checkout-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1a6b4a;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  &:disabled { opacity: 0.4; pointer-events: none; }
+
+  ion-icon { font-size: 18px; }
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  color: var(--ion-color-medium);
+
+  ion-icon { font-size: 36px; opacity: 0.4; margin-bottom: 8px; }
+  p { font-size: 14px; margin: 0; }
+}

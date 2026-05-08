@@ -1,40 +1,58 @@
 <ion-header>
-  <ion-toolbar color="tertiary">
+  <ion-toolbar class="restock-toolbar">
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Entradas de Almacén</ion-title>
+    <ion-icon name="arrow-down-circle-outline" slot="start"
+              style="font-size:20px; margin: 0 8px; color:#fff;"></ion-icon>
+    <ion-title>Stock Entry</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding" color="light">
-  <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
-    
-    <ion-card style="width: 100%; max-width: 500px;">
-      <ion-card-header>
-        <ion-card-title>Registrar Nueva Mercancía</ion-card-title>
-      </ion-card-header>
-      
-      <ion-card-content>
-        <form [formGroup]="restockForm" (ngSubmit)="onRestock()">
-          
-          <ion-select formControlName="product" label="Selecciona el producto" labelPlacement="floating" fill="solid" class="ion-margin-bottom">
+<ion-content color="light">
+  <div class="restock-wrapper">
+
+    <div class="camp-card">
+      <div class="camp-card-header">
+        <ion-icon name="arrow-down-circle-outline"></ion-icon>
+        <span>Register new merchandise</span>
+      </div>
+
+      <form [formGroup]="restockForm" (ngSubmit)="onRestock()">
+
+        <label class="field-label">Product</label>
+        <div class="input-wrapper" style="margin-bottom: 14px;">
+          <ion-icon name="cube-outline"></ion-icon>
+          <ion-select formControlName="product"
+                      interface="popover"
+                      placeholder="Select a product">
             @for (product of products$ | async; track product.id) {
               <ion-select-option [value]="product">
-                {{ product.name }} (Stock actual: {{ product.stock }})
+                {{ product.name }} — stock: {{ product.stock }}
               </ion-select-option>
             }
           </ion-select>
-          
-          <ion-input formControlName="quantity" type="number" label="Cantidad que ingresa" labelPlacement="floating" fill="solid" class="ion-margin-bottom"></ion-input>
-          
-          <ion-button expand="block" type="submit" [disabled]="!restockForm.valid" color="tertiary">
-            Sumar al Inventario
-          </ion-button>
-          
-        </form>
-      </ion-card-content>
-    </ion-card>
+        </div>
+
+        <label class="field-label">Quantity received</label>
+        <div class="input-wrapper" style="margin-bottom: 20px;">
+          <ion-icon name="layers-outline"></ion-icon>
+          <ion-input formControlName="quantity"
+                     type="number"
+                     placeholder="0">
+          </ion-input>
+        </div>
+
+        <ion-button expand="block"
+                    type="submit"
+                    class="restock-btn"
+                    [disabled]="!restockForm.valid">
+          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+          Add to Inventory
+        </ion-button>
+
+      </form>
+    </div>
 
   </div>
 </ion-content>

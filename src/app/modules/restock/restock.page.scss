@@ -1,0 +1,76 @@
+ion-content { --background: #f0f4f2; }
+
+.restock-toolbar {
+  --background: #1a6b4a;
+  --color: #fff;
+}
+
+.restock-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+  min-height: 100%;
+}
+
+.camp-card {
+  background: var(--ion-background-color, #fff);
+  border-radius: 16px;
+  border: 0.5px solid #d8e8e0;
+  padding: 20px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.camp-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ion-text-color, #111);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 0.5px solid #e8f0ec;
+
+  ion-icon { font-size: 18px; color: #1a6b4a; }
+}
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ion-color-medium);
+  margin-bottom: 5px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 0.5px solid var(--ion-color-light-shade);
+  border-radius: 10px;
+  padding: 0 12px;
+  background: var(--ion-color-light, #f4f5f8);
+
+  ion-icon {
+    font-size: 17px;
+    color: var(--ion-color-medium);
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  ion-input, ion-select {
+    --border-width: 0;
+    --background: transparent;
+    --padding-start: 0;
+    font-size: 14px;
+    flex: 1;
+  }
+}
+
+.restock-btn {
+  --background: #1a6b4a;
+  --border-radius: 10px;
+}

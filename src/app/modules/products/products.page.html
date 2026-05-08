@@ -1,117 +1,158 @@
 <ion-header>
-  <ion-toolbar color="primary">
+  <ion-toolbar color="">
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    
-    <ion-title>Inventario de la Tienda</ion-title>
+    <ion-icon name="leaf-outline" slot="start" style="font-size:20px; margin: 0 8px;"></ion-icon>
+    <ion-title>Store Inventory</ion-title>
+    <ion-chip slot="end" outline color="light" style="margin-right:8px;">
+      <ion-label>Camp Store</ion-label>
+    </ion-chip>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  
-  <ion-card>
-    <ion-card-header>
-      <ion-card-title>
-        {{ isEditing ? 'Editar Producto' : 'Registrar Nuevo Producto' }}
-      </ion-card-title>
-    </ion-card-header>
-    
-    <ion-card-content>
+<ion-content color="light">
+  <div class="page-content">
+
+    <!-- FORM CARD -->
+    <div class="camp-card">
+      <div class="camp-card-header">
+        <ion-icon name="cube-outline"></ion-icon>
+        <span>{{ isEditing ? 'Edit Product' : 'Add New Product' }}</span>
+      </div>
+
       <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
-        
-        <ion-input formControlName="name" 
-                   label="Nombre del producto" 
-                   labelPlacement="floating" 
-                   fill="solid" 
-                   class="ion-margin-bottom">
-        </ion-input>
-        
-        <ion-select formControlName="category" 
-                    label="Categoría" 
-                    labelPlacement="floating" 
-                    fill="solid" 
-                    class="ion-margin-bottom">
-          <ion-select-option value="Snacks">Snacks y Bebidas</ion-select-option>
-          <ion-select-option value="Ropa">Ropa y Accesorios</ion-select-option>
-          <ion-select-option value="Higiene">Higiene Personal</ion-select-option>
-          <ion-select-option value="Souvenirs">Souvenirs</ion-select-option>
-        </ion-select>
+        <div class="form-grid">
 
-        <ion-input formControlName="price" 
-                   type="number" 
-                   label="Precio de venta ($)" 
-                   labelPlacement="floating" 
-                   fill="solid" 
-                   class="ion-margin-bottom">
-        </ion-input>
-        
-        <ion-input formControlName="stock" 
-                   type="number" 
-                   label="Cantidad en almacén" 
-                   labelPlacement="floating" 
-                   fill="solid" 
-                   class="ion-margin-bottom">
-        </ion-input>
+          <div class="field-group">
+            <label class="field-label">Product name</label>
+            <div class="input-wrapper">
+              <ion-icon name="pricetag-outline"></ion-icon>
+              <ion-input formControlName="name"
+                         placeholder="e.g. Water Bottle">
+              </ion-input>
+            </div>
+          </div>
 
-        <ion-input formControlName="barcode" 
-                   label="Código de Barras (Opcional)" 
-                   labelPlacement="floating" 
-                   fill="solid" 
-                   class="ion-margin-bottom">
-        </ion-input>
+          <div class="field-group">
+            <label class="field-label">Category</label>
+            <div class="input-wrapper">
+              <ion-icon name="grid-outline"></ion-icon>
+              <ion-select formControlName="category"
+                          interface="popover"
+                          placeholder="Select one">
+                <ion-select-option value="Snacks">Snacks &amp; Drinks</ion-select-option>
+                <ion-select-option value="Ropa">Clothing &amp; Gear</ion-select-option>
+                <ion-select-option value="Higiene">Hygiene</ion-select-option>
+                <ion-select-option value="Souvenirs">Souvenirs</ion-select-option>
+              </ion-select>
+            </div>
+          </div>
 
-        <ion-button expand="block" 
-                    type="submit" 
-                    [disabled]="!productForm.valid">
-          {{ isEditing ? 'Actualizar Producto' : 'Guardar Producto' }}
-        </ion-button>
+          <div class="field-group">
+            <label class="field-label">Sale price ($)</label>
+            <div class="input-wrapper">
+              <ion-icon name="cash-outline"></ion-icon>
+              <ion-input formControlName="price"
+                         type="number"
+                         placeholder="0.00">
+              </ion-input>
+            </div>
+          </div>
 
-        <!-- Botón para cancelar edición (solo visible en modo edición) -->
-        <ion-button *ngIf="isEditing" 
-                    expand="block" 
-                    fill="outline" 
-                    color="medium" 
-                    (click)="cancelEdit()">
-          Cancelar
-        </ion-button>
+          <div class="field-group">
+            <label class="field-label">Stock qty</label>
+            <div class="input-wrapper">
+              <ion-icon name="layers-outline"></ion-icon>
+              <ion-input formControlName="stock"
+                         type="number"
+                         placeholder="0">
+              </ion-input>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="field-group" style="margin-top: 4px;">
+          <label class="field-label">Barcode (optional)</label>
+          <div class="input-wrapper">
+            <ion-icon name="barcode-outline"></ion-icon>
+            <ion-input formControlName="barcode"
+                       placeholder="Scan or type barcode...">
+            </ion-input>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <ion-button expand="block"
+                      type="submit"
+                      class="save-btn"
+                      [disabled]="!productForm.valid">
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            {{ isEditing ? 'Update Product' : 'Save Product' }}
+          </ion-button>
+
+          <ion-button *ngIf="isEditing"
+                      expand="block"
+                      fill="outline"
+                      color="medium"
+                      (click)="cancelEdit()">
+            <ion-icon name="close-outline" slot="start"></ion-icon>
+            Cancel
+          </ion-button>
+        </div>
       </form>
-    </ion-card-content>
-  </ion-card>
+    </div>
 
-  <h2 class="ion-margin-top" style="padding-left: 10px;">Catálogo Actual</h2>
-  
-  <ion-list>
-    <!-- Un solo bucle para mostrar productos con botones -->
-    @for (product of products$ | async; track product.id) {
-      <ion-item>
-        <ion-label>
-          <h2><strong>{{ product.name }}</strong> 
-            <span style="color: gray; font-size: 0.8em;">({{ product.category }})</span>
-          </h2>
-          <p>Stock disponible: {{ product.stock }} | Precio: ${{ product.price }}</p>
-          @if (product.barcode) {
-            <p><small>Código: {{ product.barcode }}</small></p>
-          }
-        </ion-label>
-        
-        <ion-button slot="end" 
-                    fill="clear" 
-                    (click)="editProduct(product)">
-          <ion-icon name="create-outline"></ion-icon>
-        </ion-button>
-        <ion-button slot="end" 
-                    fill="clear" 
-                    color="danger" 
-                    (click)="deleteProduct(product.id!)">
-          <ion-icon name="trash-outline"></ion-icon>
-        </ion-button>
-      </ion-item>
-    } @empty {
-      <ion-item>
-        <ion-label class="ion-text-center">No hay productos en el inventario.</ion-label>
-      </ion-item>
-    }
-  </ion-list>
+    <!-- CATALOG -->
+    <div class="camp-card" style="padding-bottom: 0;">
+      <div class="camp-card-header">
+        <ion-icon name="list-outline"></ion-icon>
+        <span>Current catalog</span>
+      </div>
 
+      <div class="product-list">
+        @for (product of products$ | async; track product.id) {
+          <div class="product-row">
+
+            <div class="product-icon-wrap" [ngClass]="getCategoryClass(product.category)">
+              <ion-icon [name]="getCategoryIcon(product.category)"></ion-icon>
+            </div>
+
+            <div class="product-info">
+              <p class="product-name">{{ product.name }}</p>
+              <p class="product-meta">
+                {{ product.category }} &nbsp;·&nbsp;
+                Stock: <span [class.low-stock]="product.stock <= 5">{{ product.stock }}</span>
+                &nbsp;·&nbsp;
+                <strong>${{ product.price }}</strong>
+              </p>
+              @if (product.barcode) {
+                <p class="product-barcode">
+                  <ion-icon name="barcode-outline"></ion-icon>
+                  {{ product.barcode }}
+                </p>
+              }
+            </div>
+
+            <div class="product-actions">
+              <button class="action-btn edit-btn" (click)="editProduct(product)">
+                <ion-icon name="create-outline"></ion-icon>
+              </button>
+              <button class="action-btn delete-btn" (click)="deleteProduct(product.id!)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </button>
+            </div>
+
+          </div>
+        } @empty {
+          <div class="empty-state">
+            <ion-icon name="cube-outline"></ion-icon>
+            <p>No products in inventory yet.</p>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
 </ion-content>

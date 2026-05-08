@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar class="camp-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-icon name="shield-checkmark-outline" slot="start" style="font-size:20px; margin: 0 8px; color:#fff;"></ion-icon>
+    <ion-title>User Access</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light">
+  <div class="page-content">
+    <div class="camp-card">
+      <div class="camp-card-header">
+        <ion-icon name="people-outline"></ion-icon>
+        <div>
+          <span class="header-title">Administrative User Control</span>
+          <span class="header-sub">Review and assign roles to camp staff members</span>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users$ | async; track user.uid) {
+              <tr>
+                <td class="td-name">{{ user.name }}</td>
+                <td class="td-email">{{ user.email }}</td>
+                <td>
+                  @if (user.role === 'pending') {
+                    <span class="role-badge pending">Pending</span>
+                  }
+                  @if (user.role === 'admin') {
+                    <span class="role-badge admin">Admin</span>
+                  }
+                  @if (user.role === 'cashier') {
+                    <span class="role-badge cashier">Cashier</span>
+                  }
+                </td>
+                <td class="td-actions">
+                  <button class="role-btn admin-btn"
+                          (click)="approveUser(user.uid, 'admin')"
+                          [disabled]="user.role === 'admin'">
+                    <ion-icon name="shield-checkmark-outline"></ion-icon>
+                    Make Admin
+                  </button>
+                  <button class="role-btn cashier-btn"
+                          (click)="approveUser(user.uid, 'cashier')"
+                          [disabled]="user.role === 'cashier'">
+                    <ion-icon name="receipt-outline"></ion-icon>
+                    Make Cashier
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="td-empty">
+                  <ion-icon name="people-outline"></ion-icon>
+                  <p>No users found in the system.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</ion-content>

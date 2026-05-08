@@ -1,25 +1,60 @@
-<ion-content class="ion-padding" color="light">
-  <div style="display: flex; align-items: center; justify-content: center; height: 100%;">
-    
-    <ion-card style="width: 100%; max-width: 400px; padding: 10px;">
-      <ion-card-header>
-        <ion-card-title class="ion-text-center">Camp Store</ion-card-title>
-      </ion-card-header>
-      
+<ion-content>
+  <div class="login-wrapper">
+
+    <div class="login-header">
+      <div class="login-logo">
+        <ion-icon name="leaf-outline"></ion-icon>
+      </div>
+      <h1>YMCA Camp Tumbleson Lake</h1>
+      <p>Store Inventory System</p>
+    </div>
+
+    <ion-card class="login-card">
       <ion-card-content>
+        <p class="signin-label">Sign in to continue</p>
+
         <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
-          
-          <ion-input formControlName="email" type="email" label="Correo electrónico" labelPlacement="floating" fill="solid" class="ion-margin-bottom"></ion-input>
-          
-          <ion-input formControlName="password" type="password" label="Contraseña" labelPlacement="floating" fill="solid" class="ion-margin-bottom"></ion-input>
-          
-          <ion-button expand="block" type="submit" [disabled]="!loginForm.valid">
-            Iniciar Sesión
+
+          <!-- Campo Email -->
+          <label class="field-label">Email</label>
+          <div class="input-wrapper">
+            <ion-icon name="mail-outline"></ion-icon>
+            <ion-input formControlName="email"
+                       type="email"
+                       placeholder="staff@ymca.org">
+            </ion-input>
+          </div>
+
+          <!-- Campo Contraseña -->
+          <label class="field-label">Password</label>
+          <div class="input-wrapper">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input formControlName="password"
+                       type="password"
+                       placeholder="••••••••">
+            </ion-input>
+          </div>
+
+          <!-- Botón de inicio de sesión -->
+          <ion-button expand="block"
+                      type="submit"
+                      class="login-btn"
+                      [disabled]="!loginForm.valid">
+            <ion-icon name="log-in-outline" slot="start"></ion-icon>
+            Sign In
           </ion-button>
-          
+
+          <!-- Enlace a registro -->
+          <div class="register-link">
+  Don't have an account?
+  <ion-button fill="clear" size="small" (click)="goToRegister()">Sign Up</ion-button>
+</div>
+
         </form>
       </ion-card-content>
     </ion-card>
+
+    <p class="login-footer">Camp Tumbleson Lake</p>
 
   </div>
 </ion-content>

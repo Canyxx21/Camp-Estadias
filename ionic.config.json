@@ -1,5 +1,7 @@
 {
   "name": "camp-inventory",
-  "integrations": {},
+  "integrations": {
+    "capacitor": {}
+  },
   "type": "angular-standalone"
 }

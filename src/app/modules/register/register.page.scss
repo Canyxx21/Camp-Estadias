@@ -1,0 +1,150 @@
+ion-content {
+  --background: linear-gradient(160deg, #0a3d2e 0%, #1a6b4a 60%, #2d9e6f 100%);
+}
+
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 2rem 1.25rem;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+
+  .login-logo {
+    width: 64px;
+    height: 64px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+
+    ion-icon {
+      font-size: 28px;
+      color: #fff;
+    }
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+
+  p {
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 16px;
+  --background: var(--ion-color-dark, #000000);
+
+  .signin-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ion-color-medium);
+    margin-bottom: 1.25rem;
+  }
+}
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ion-color-medium);
+  margin-bottom: 4px;
+}
+
+// Asegurar que el fondo del ion-input sea oscuro y el texto blanco
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 0.5px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 0 12px;
+  margin-bottom: 1rem;
+  background: rgba(0, 0, 0, 0.4);  // ⬅️ Fondo más oscuro para contraste
+  backdrop-filter: blur(2px);       // opcional: efecto vidrio
+
+  ion-icon {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    margin-right: 8px;
+    flex-shrink: 0;
+  }
+
+  ion-input {
+    --background: transparent;
+    --color: #ffffff;               // texto blanco
+    --placeholder-color: rgba(255,255,255,0.5);
+    --placeholder-opacity: 1;
+    --padding-start: 0;
+    --padding-end: 0;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  // Para asegurar que el texto escrito se vea en todo momento
+  input.native-input {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
+
+// Opcional: mejorar el fondo de la tarjeta para que no sea tan oscuro
+.login-card {
+  --background: rgba(0, 0, 0, 0.45); // semi-transparente en lugar de negro sólido
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+}
+
+.login-btn {
+  --background: #1a6b4a;
+  --border-radius: 10px;
+  margin-top: 0.5rem;
+}
+
+.login-footer {
+  color: rgba(255,255,255,0.45);
+  font-size: 11px;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.error-message {
+  color: #ff4d4d;
+  font-size: 12px;
+  margin: -0.5rem 0 0.75rem 0.5rem;
+  text-align: left;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  
+  ion-button {
+    --color: #2d9e6f;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    --padding-start: 0;
+    --padding-end: 0;
+  }
+}

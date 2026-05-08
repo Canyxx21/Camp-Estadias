@@ -1,88 +1,99 @@
 <ion-header>
-  <ion-toolbar color="success">
+  <ion-toolbar class="pos-toolbar">
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Caja / POS</ion-title>
-    
-    <ion-button slot="end" fill="clear" color="light" (click)="clearCart()" [disabled]="cart.length === 0">
+    <ion-icon name="cart-outline" slot="start" style="font-size:20px; margin: 0 8px; color:#fff;"></ion-icon>
+    <ion-title>Point of Sale</ion-title>
+    <ion-button slot="end" fill="clear" color="light"
+                (click)="clearCart()" [disabled]="cart.length === 0">
       <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
     </ion-button>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding" color="light">
-  <ion-grid>
-    <ion-row>
-      
-      <ion-col size="12" size-md="7">
-        <h2 class="ion-margin-bottom">Catálogo (Toca para agregar)</h2>
-        <ion-row>
-          @for (product of products$ | async; track product.id) {
-            <ion-col size="6" size-sm="4">
-              <ion-card button (click)="addToCart(product)" style="margin: 0; text-align: center;">
-                <ion-card-content>
-                  <ion-icon name="add-circle-outline" size="large" color="success"></ion-icon>
-                  <h3 style="margin-top: 5px; font-weight: bold;">{{ product.name }}</h3>
-                  <p>${{ product.price }} | Stock: {{ product.stock }}</p>
-                </ion-card-content>
-              </ion-card>
-            </ion-col>
-          } @empty {
-            <p>No hay productos disponibles en el inventario.</p>
+<ion-content color="light">
+  <div class="pos-layout">
+
+    <!-- LEFT: Product grid -->
+    <div class="pos-left">
+      <div class="camp-card-header">
+        <ion-icon name="storefront-outline"></ion-icon>
+        <span>Catalog — tap to add</span>
+      </div>
+
+      <div class="product-grid">
+        @for (product of products$ | async; track product.id) {
+          <button class="product-tile" (click)="addToCart(product)"
+                  [class.out-of-stock]="product.stock === 0">
+            <div class="tile-icon cat-{{getCategoryKey(product.category)}}">
+              <ion-icon [name]="getCategoryIcon(product.category)"></ion-icon>
+            </div>
+            <p class="tile-name">{{ product.name }}</p>
+            <p class="tile-price">${{ product.price }}</p>
+            <span class="tile-stock" [class.low]="product.stock <= 5">
+              {{ product.stock }} left
+            </span>
+          </button>
+        } @empty {
+          <div class="empty-state">
+            <ion-icon name="cube-outline"></ion-icon>
+            <p>No products available.</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- RIGHT: Cart -->
+    <div class="pos-right">
+      <div class="cart-card">
+        <div class="camp-card-header">
+          <ion-icon name="receipt-outline"></ion-icon>
+          <span>Sale ticket</span>
+          @if (cart.length > 0) {
+            <span class="cart-badge">{{ cart.length }}</span>
           }
-        </ion-row>
-      </ion-col>
+        </div>
 
-      <ion-col size="12" size-md="5">
-        <ion-card>
-          <ion-card-header color="dark">
-            <ion-card-title style="color: white; display: flex; align-items: center;">
-              <ion-icon name="cart-outline" class="ion-margin-end"></ion-icon>
-              Ticket de Venta
-            </ion-card-title>
-          </ion-card-header>
-          
-          <ion-list>
-            @for (item of cart; track item.product.id) {
-              <ion-item>
-                <ion-label>
-                  <h2>{{ item.product.name }}</h2>
-                  <p>${{ item.product.price }} c/u</p>
-                </ion-label>
-                
-                <ion-badge color="primary" slot="end" class="ion-margin-end">
-                  {{ item.quantity }}
-                </ion-badge>
-                
-                <ion-button slot="end" fill="clear" color="danger" (click)="decreaseQuantity(item)">
-                  <ion-icon name="remove-circle-outline" slot="icon-only"></ion-icon>
-                </ion-button>
-                <ion-button slot="end" fill="clear" color="success" (click)="addToCart(item.product)">
-                  <ion-icon name="add-circle-outline" slot="icon-only"></ion-icon>
-                </ion-button>
-              </ion-item>
-            } @empty {
-              <ion-item>
-                <ion-label class="ion-text-center">El carrito está vacío</ion-label>
-              </ion-item>
-            }
-          </ion-list>
-          
-        </ion-card>
-      </ion-col>
+        <div class="cart-list">
+          @for (item of cart; track item.product.id) {
+            <div class="cart-row">
+              <div class="cart-info">
+                <p class="cart-name">{{ item.product.name }}</p>
+                <p class="cart-unit">${{ item.product.price }} each</p>
+              </div>
+              <div class="cart-controls">
+                <button class="qty-btn" (click)="decreaseQuantity(item)">
+                  <ion-icon name="remove-circle-outline"></ion-icon>
+                </button>
+                <span class="qty-num">{{ item.quantity }}</span>
+                <button class="qty-btn" (click)="addToCart(item.product)">
+                  <ion-icon name="add-circle-outline"></ion-icon>
+                </button>
+              </div>
+              <p class="cart-subtotal">${{ (item.product.price * item.quantity).toFixed(2) }}</p>
+            </div>
+          } @empty {
+            <div class="cart-empty">
+              <ion-icon name="cart-outline"></ion-icon>
+              <p>Cart is empty</p>
+            </div>
+          }
+        </div>
 
-    </ion-row>
-  </ion-grid>
+        <div class="cart-footer">
+          <div class="total-row">
+            <span class="total-label">Total</span>
+            <span class="total-amount">${{ totalAmount.toFixed(2) }}</span>
+          </div>
+          <button class="checkout-btn" (click)="checkout()" [disabled]="cart.length === 0">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            Charge Sale
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
 </ion-content>
-
-<ion-footer>
-  <ion-toolbar color="dark">
-    <ion-title>Total: ${{ totalAmount | number:'1.2-2' }}</ion-title>
-    
-    <ion-button slot="end" color="success" class="ion-margin-end" [disabled]="cart.length === 0" (click)="checkout()">
-      Cobrar Venta
-    </ion-button>
-    
-  </ion-toolbar>
-</ion-footer>

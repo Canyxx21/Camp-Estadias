@@ -4,22 +4,23 @@ import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } 
 import { 
   IonContent, IonHeader, IonTitle, IonToolbar, IonCard, IonCardHeader, 
   IonCardTitle, IonCardContent, IonItem, IonLabel, IonButton, IonSelect, 
-  IonSelectOption, IonInput, IonButtons, IonMenuButton
+  IonSelectOption, IonInput, IonButtons, IonMenuButton, IonIcon, ToastController
 } from '@ionic/angular/standalone';
 import { Observable } from 'rxjs';
-
+import { addIcons } from 'ionicons';
 import { ProductService } from '../../services/product';
 import { Product } from '../../models/product';
+import { arrowDownCircleOutline, cubeOutline, layersOutline, addCircleOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-restock',
   templateUrl: './restock.page.html',
   styleUrls: ['./restock.page.scss'],
   standalone: true,
-  imports: [
+  imports: [IonIcon, 
     CommonModule, FormsModule, ReactiveFormsModule, IonContent, IonHeader, 
     IonTitle, IonToolbar, IonCard, IonCardHeader, IonCardTitle, IonCardContent, 
-    IonItem, IonLabel, IonButton, IonSelect, IonSelectOption, IonInput, IonButtons, IonMenuButton
+    IonButton, IonSelect, IonSelectOption, IonInput, IonButtons, IonMenuButton
   ]
 })
 export class RestockPage implements OnInit {
@@ -28,17 +29,30 @@ export class RestockPage implements OnInit {
 
   constructor(
     private productService: ProductService,
-    private fb: FormBuilder
-  ) { }
+    private fb: FormBuilder,
+    private toastCtrl: ToastController
+  ) { 
+    addIcons({ arrowDownCircleOutline, cubeOutline, layersOutline, addCircleOutline });
+  }
 
   ngOnInit() {
     this.products$ = this.productService.getProducts();
     
-    // Formulario con el producto entero y la cantidad a ingresar
     this.restockForm = this.fb.group({
       product: [null, Validators.required],
       quantity: [null, [Validators.required, Validators.min(1)]]
     });
+  }
+
+  async showNotification(message: string, color: string, icon: string) {
+    const toast = await this.toastCtrl.create({
+      message: message,
+      duration: 2500,
+      position: 'bottom',
+      color: color,
+      icon: icon
+    });
+    await toast.present();
   }
 
   async onRestock() {
@@ -46,7 +60,6 @@ export class RestockPage implements OnInit {
       const selectedProduct: Product = this.restockForm.value.product;
       const quantityToAdd: number = this.restockForm.value.quantity;
 
-      // La matemática inversa a la caja: aquí sumamos
       const newStock = selectedProduct.stock + quantityToAdd;
 
       try {
@@ -55,12 +68,20 @@ export class RestockPage implements OnInit {
           updatedAt: new Date()
         });
         
-        alert(`¡Éxito! Se sumaron ${quantityToAdd} unidades a ${selectedProduct.name}. Nuevo stock: ${newStock}`);
+        this.showNotification(
+          `Success! Added ${quantityToAdd} units to ${selectedProduct.name}. New stock: ${newStock}`,
+          'success',
+          'checkmark-circle'
+        );
         this.restockForm.reset();
         
       } catch (error) {
-        console.error('Error al registrar entrada:', error);
-        alert('Hubo un error al actualizar el inventario.');
+        console.error('Error updating inventory:', error);
+        this.showNotification(
+          'An error occurred while updating inventory.',
+          'danger',
+          'warning'
+        );
       }
     }
   }

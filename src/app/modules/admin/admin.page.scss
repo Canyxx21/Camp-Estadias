@@ -1,0 +1,194 @@
+ion-content {
+  --background: #f0f4f2;
+}
+
+.camp-toolbar {
+  --background: #1a6b4a;
+  --color: #fff;
+}
+
+.page-content {
+  padding: 16px;
+}
+
+// ── Card ─────────────────────────────────────────
+.camp-card {
+  background: var(--ion-background-color, #fff);
+  border-radius: 16px;
+  border: 0.5px solid #d8e8e0;
+  overflow: hidden;
+}
+
+.camp-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 0.5px solid #e8f0ec;
+
+  ion-icon {
+    font-size: 20px;
+    color: #1a6b4a;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .header-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ion-text-color, #111);
+  }
+
+  .header-sub {
+    display: block;
+    font-size: 12px;
+    color: var(--ion-color-medium);
+    margin-top: 2px;
+  }
+}
+
+// ── Table ─────────────────────────────────────────
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  thead tr {
+    background: #f0f4f2;
+
+    th {
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ion-color-medium);
+      text-align: left;
+      white-space: nowrap;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 0.5px solid #e8f0ec;
+    transition: background 0.15s;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    // ✅ Solución del hover: fondo más oscuro y texto negro
+    &:hover {
+      background: #c8dfd5;   // verde grisáceo oscuro
+      td {
+        color: #0a2b1f;      // texto verde muy oscuro (contraste alto)
+      }
+    }
+  }
+
+  td {
+    padding: 12px 16px;
+    color: var(--ion-text-color, #111);
+    vertical-align: middle;
+  }
+}
+
+.td-name {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.td-email {
+  color: var(--ion-color-medium);
+  font-size: 12px;
+}
+
+// ── Role badges ───────────────────────────────────
+.role-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+
+  &.pending {
+    background: #faeeda;
+    color: #854f0b;
+  }
+
+  &.admin {
+    background: #e1f5ee;
+    color: #0f6e56;
+  }
+
+  &.cashier {
+    background: #eeedfe;
+    color: #534ab7;
+  }
+}
+
+// ── Action buttons ────────────────────────────────
+.td-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.role-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 0.5px solid;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+  background: transparent; // ✅ fondo transparente por defecto
+
+  ion-icon {
+    font-size: 14px;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  &.admin-btn {
+    background: #e1f5ee;
+    border-color: #5dcaa5;
+    color: #0f6e56;
+  }
+
+  &.cashier-btn {
+    background: #eeedfe;
+    border-color: #afa9ec;
+    color: #534ab7;
+  }
+}
+
+// ── Empty state ───────────────────────────────────
+.td-empty {
+  text-align: center;
+  padding: 2.5rem 1rem !important;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 36px;
+    display: block;
+    margin: 0 auto 8px;
+    opacity: 0.35;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}

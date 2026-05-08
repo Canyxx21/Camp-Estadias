@@ -1,0 +1,86 @@
+<ion-content>
+  <div class="login-wrapper">
+
+    <div class="login-header">
+      <div class="login-logo">
+        <ion-icon name="leaf-outline"></ion-icon>
+      </div>
+      <h1>YMCA Camp Tumbleson Lake</h1>
+      <p>Create your account</p>
+    </div>
+
+    <ion-card class="login-card">
+      <ion-card-content>
+        <p class="signin-label">Register to continue</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+          <!-- Campo Nombre completo -->
+          <label class="field-label">Full Name</label>
+          <div class="input-wrapper">
+            <ion-icon name="person-outline"></ion-icon>
+            <ion-input formControlName="name"
+                       type="text"
+                       placeholder="John Doe">
+            </ion-input>
+          </div>
+
+          <!-- Campo Email -->
+          <label class="field-label">Email</label>
+          <div class="input-wrapper">
+            <ion-icon name="mail-outline"></ion-icon>
+            <ion-input formControlName="email"
+                       type="email"
+                       placeholder="staff@ymca.org">
+            </ion-input>
+          </div>
+
+          <!-- Campo Contraseña -->
+          <label class="field-label">Password</label>
+          <div class="input-wrapper">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input formControlName="password"
+                       type="password"
+                       placeholder="••••••••">
+            </ion-input>
+          </div>
+
+          <!-- Campo Confirmar contraseña -->
+          <label class="field-label">Confirm Password</label>
+          <div class="input-wrapper">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input formControlName="confirmPassword"
+                       type="password"
+                       placeholder="••••••••">
+            </ion-input>
+          </div>
+
+          <!-- Mensaje de error si no coinciden -->
+          <div *ngIf="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched"
+               class="error-message">
+            Passwords do not match.
+          </div>
+
+          <ion-button expand="block"
+                      type="submit"
+                      class="login-btn"
+                      [disabled]="!registerForm.valid">
+            <ion-icon name="person-add-outline" slot="start"></ion-icon>
+            Sign Up
+          </ion-button>
+
+        </form>
+
+        <!-- Enlace para ir a Login -->
+        <div class="register-link">
+          Already have an account?
+          <ion-button fill="clear" size="small" (click)="goToLogin()">Sign In</ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <p class="login-footer">Camp Tumbleson Lake</p>
+
+  </div>
+</ion-content>

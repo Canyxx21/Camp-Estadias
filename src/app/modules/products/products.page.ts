@@ -2,15 +2,20 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { 
-  IonContent, IonHeader, IonIcon, IonTitle, IonToolbar, IonItem, IonButtons, IonButton,IonMenuButton,
-  IonList, IonLabel, IonCard, IonCardHeader, IonCardTitle, IonCardContent, 
-  IonInput, IonSelect, IonSelectOption 
+  IonContent, IonHeader, IonIcon, IonTitle, IonToolbar, IonItem, 
+  IonButtons, IonButton, IonMenuButton, IonList, IonLabel, IonCard, 
+  IonCardHeader, IonCardTitle, IonCardContent, IonInput, IonSelect, 
+  IonSelectOption, IonChip 
 } from '@ionic/angular/standalone';
 import { Observable } from 'rxjs';
 import { ProductService } from '../../services/product';
 import { Product } from '../../models/product';
 import { addIcons } from 'ionicons';
-import { createOutline, trashOutline } from 'ionicons/icons';
+import { 
+  createOutline, trashOutline, leafOutline, cubeOutline, pricetagOutline, 
+  gridOutline, cashOutline, layersOutline, barcodeOutline, saveOutline, 
+  closeOutline, listOutline, cafeOutline, shirtOutline, sparklesOutline, giftOutline
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-products',
@@ -18,9 +23,10 @@ import { createOutline, trashOutline } from 'ionicons/icons';
   styleUrls: ['./products.page.scss'],
   standalone: true,
   imports: [
-    IonIcon, IonContent, IonHeader, IonTitle, IonToolbar, IonItem, IonButtons, IonButton,IonMenuButton,
-    IonList, IonLabel, IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-    IonInput, IonSelect, IonSelectOption, CommonModule, FormsModule, ReactiveFormsModule, IonButtons, IonMenuButton
+    IonChip, IonIcon, IonContent, IonHeader, IonTitle, IonToolbar, 
+    IonItem, IonButtons, IonButton, IonMenuButton, IonList, IonLabel, 
+    IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonInput, 
+    IonSelect, IonSelectOption, CommonModule, FormsModule, ReactiveFormsModule
   ]
 })
 export class ProductsPage implements OnInit {
@@ -33,34 +39,58 @@ export class ProductsPage implements OnInit {
     private productService: ProductService,
     private formBuilder: FormBuilder
   ) {
-    addIcons({ createOutline, trashOutline });
+    addIcons({ 
+      leafOutline, cubeOutline, pricetagOutline, gridOutline, cashOutline, 
+      layersOutline, barcodeOutline, saveOutline, closeOutline, listOutline, 
+      createOutline, trashOutline, cafeOutline, shirtOutline, sparklesOutline, giftOutline
+    });
   }
 
   ngOnInit() {
     this.products$ = this.productService.getProducts();
     this.productForm = this.formBuilder.group({
-      name: ['', Validators.required],
+      name:     ['', Validators.required],
       category: ['', Validators.required],
-      price: ['', Validators.required],
-      stock: ['', Validators.required],
-      barcode: ['']
+      price:    ['', Validators.required],
+      stock:    ['', Validators.required],
+      barcode:  ['']
     });
+  }
+
+  getCategoryIcon(category: string): string {
+    const icons: Record<string, string> = {
+      'Snacks':    'cafe-outline',
+      'Ropa':      'shirt-outline',
+      'Higiene':   'sparkles-outline',
+      'Souvenirs': 'gift-outline',
+    };
+    return icons[category] ?? 'cube-outline';
+  }
+
+  getCategoryClass(category: string): string {
+    const classes: Record<string, string> = {
+      'Snacks':    'cat-snacks',
+      'Ropa':      'cat-clothing',
+      'Higiene':   'cat-hygiene',
+      'Souvenirs': 'cat-souvenir',
+    };
+    return classes[category] ?? 'cat-default';
   }
 
   editProduct(product: Product) {
     this.isEditing = true;
     this.currentProductId = product.id!;
     this.productForm.patchValue({
-      name: product.name,
+      name:     product.name,
       category: product.category,
-      price: product.price,
-      stock: product.stock,
-      barcode: product.barcode
+      price:    product.price,
+      stock:    product.stock,
+      barcode:  product.barcode
     });
   }
 
   async deleteProduct(id: string) {
-    if (confirm('¿Estás seguro de eliminar este producto?')) {
+    if (confirm('Are you sure you want to delete this product?')) {
       await this.productService.deleteProduct(id);
     }
   }
@@ -73,7 +103,6 @@ export class ProductsPage implements OnInit {
         status: true,
         updatedAt: new Date()
       };
-
       try {
         if (this.isEditing && this.currentProductId) {
           await this.productService.updateProduct(this.currentProductId, productData);
@@ -84,34 +113,14 @@ export class ProductsPage implements OnInit {
         }
         this.productForm.reset();
       } catch (error) {
-        console.error('Error al guardar el producto:', error);
+        console.error('Error saving product:', error);
       }
-    } else {
-      console.error('Formulario inválido');
     }
   }
 
-  // 🆕 Métoto para cancelar edición
   cancelEdit() {
     this.isEditing = false;
     this.currentProductId = null;
     this.productForm.reset();
-  }
-
-  addDummyProduct() {
-    const newProduct: Product = {
-      name: 'Gorra del Campamento',
-      category: 'Ropa',
-      price: 15.00,
-      stock: 50,
-      minStock: 10,
-      barcode: '123456789012',
-      status: true,
-      updatedAt: new Date()
-    };
-
-    this.productService.addProduct(newProduct)
-      .then(() => console.log('¡Producto guardado con éxito!'))
-      .catch(error => console.error('Error al guardar:', error));
   }
 }
