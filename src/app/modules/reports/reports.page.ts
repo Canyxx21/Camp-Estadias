@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core'; // <-- Agregamos inject
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { 
@@ -7,9 +7,12 @@ import {
   IonSearchbar, IonBadge, IonCard, IonCardContent, IonCardHeader, IonMenuButton 
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { barcodeOutline, printOutline } from 'ionicons/icons';
+import { barcodeOutline, printOutline, documentTextOutline, leafOutline, cubeOutline } from 'ionicons/icons';
 import { ProductService } from '../../services/product';
 import { Product } from '../../models/product';
+
+// 👇 NUEVAS IMPORTACIONES DE FIREBASE 👇
+import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 
 @Component({
   selector: 'app-reports',
@@ -24,6 +27,10 @@ import { Product } from '../../models/product';
   ]
 })
 export class ReportsPage implements OnInit {
+  
+  // 👇 INYECTAMOS FIREBASE AQUÍ 👇
+  private firestore = inject(Firestore);
+
   // Datos del reporte
   reportId = 'REP-' + Math.floor(Math.random() * 1000000);
   today = new Date();
@@ -35,7 +42,7 @@ export class ReportsPage implements OnInit {
   totalProducts = 0;
   inventoryValue = 0;
   estimatedProfit = 0;
-  weeklySales = 245;
+  weeklySales = 0; // Lo iniciamos en 0 porque Firebase lo va a actualizar
   lowStockCount = 0;
   outOfStockCount = 0;
 
@@ -47,17 +54,14 @@ export class ReportsPage implements OnInit {
 
   constructor(
     private productService: ProductService
-    // Eliminamos MenuController
   ) {
-    addIcons({ barcodeOutline, printOutline });
+    addIcons({documentTextOutline,printOutline,leafOutline,barcodeOutline,cubeOutline});
   }
 
   ngOnInit() {
     this.loadProducts();
+    this.getRealSalesData(); // 👇 AHORA SÍ LLAMAMOS A LA FUNCIÓN AL ENTRAR
   }
-
-  // Ya NO deshabilitamos el menú al entrar
-  // Los métodos ionViewWillEnter, ionViewWillLeave y ngOnDestroy se eliminan
 
   loadProducts() {
     this.productService.getProducts().subscribe(products => {
@@ -70,7 +74,6 @@ export class ReportsPage implements OnInit {
   calculateMetrics() {
     this.totalProducts = this.allProducts.length;
     this.inventoryValue = this.allProducts.reduce((sum, p) => sum + (p.price * p.stock), 0);
-    this.estimatedProfit = this.inventoryValue * 0.4;
     this.lowStockCount = this.allProducts.filter(p => p.stock <= (p.minStock || 5) && p.stock > 0).length;
     this.outOfStockCount = this.allProducts.filter(p => p.stock === 0).length;
   }
@@ -122,7 +125,33 @@ export class ReportsPage implements OnInit {
     return { id: 'in-stock', label: 'In Stock', color: 'success' };
   }
 
-  printReport() {
-    window.print();
+  // --- OBTENER VENTAS REALES DE FIREBASE ---
+  getRealSalesData() {
+    // Apuntamos a tu nueva colección 'sales'
+    const salesRef = collection(this.firestore, 'sales'); 
+    
+    collectionData(salesRef).subscribe((salesArray: any[]) => {
+      // Contamos cuántos tickets de venta (documentos) hay
+      this.weeklySales = salesArray.length; 
+
+      // Sumamos el campo 'total' de todos los tickets
+      const totalRevenue = salesArray.reduce((acc, currentTicket) => {
+        return acc + (currentTicket.total || 0); 
+      }, 0);
+
+      // Actualizamos la métrica de ganancias en el Dashboard
+      this.estimatedProfit = totalRevenue; 
+    });
   }
+
+  printReport() {
+  const printArea = document.getElementById('print-area');
+  if (!printArea) return;
+
+  const originalBody = document.body.innerHTML;
+  document.body.innerHTML = printArea.innerHTML;
+  window.print();
+  document.body.innerHTML = originalBody;
+  window.location.reload(); // restaura Angular después del print
+}
 }

@@ -28,10 +28,7 @@ ion-menu {
     justify-content: center;
     flex-shrink: 0;
 
-    ion-icon {
-      font-size: 20px;
-      color: #fff;
-    }
+    ion-icon { font-size: 20px; color: #fff; }
   }
 
   .brand-name {
@@ -49,7 +46,7 @@ ion-menu {
   }
 }
 
-// ── Section label ────────────────────────────────
+// ── Section label ─────────────────────────────────
 .menu-section-label {
   padding: 14px 16px 4px;
   font-size: 10px;
@@ -60,7 +57,7 @@ ion-menu {
   margin: 0;
 }
 
-// ── Nav list ─────────────────────────────────────
+// ── Nav list ──────────────────────────────────────
 .menu-list {
   background: transparent !important;
   padding: 4px 8px;
@@ -90,33 +87,80 @@ ion-menu {
     --color: #fff;
     font-weight: 500;
 
-    ion-icon {
-      color: #fff;
-    }
+    ion-icon { color: #fff; }
   }
 }
 
-// ── Footer / logout ───────────────────────────────
+// ── Footer ────────────────────────────────────────
 .menu-footer {
   background: transparent;
   border-top: 1px solid rgba(255,255,255,0.08);
   padding: 8px;
 
-  ion-footer {
-    --background: transparent;
-  }
+  ion-footer { --background: transparent; }
 
   .logout-item {
     --color: rgba(255,255,255,0.5);
     cursor: pointer;
 
-    ion-icon {
-      color: rgba(255,255,255,0.4);
-    }
+    ion-icon { color: rgba(255,255,255,0.4); }
 
     &:hover {
       --color: #e57373;
       ion-icon { color: #e57373; }
     }
+  }
+}
+
+// ── Theme toggle ──────────────────────────────────
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin: 0 0 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: rgba(255,255,255,0.08); }
+
+  ion-icon {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    flex-shrink: 0;
+  }
+
+  span {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    flex: 1;
+  }
+
+  .toggle-pill {
+    width: 32px;
+    height: 18px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 999px;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+
+    &.active { background: #2d9e6f; }
+
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+  }
+
+  &:has(.toggle-pill.active) .toggle-thumb {
+    transform: translateX(14px);
   }
 }

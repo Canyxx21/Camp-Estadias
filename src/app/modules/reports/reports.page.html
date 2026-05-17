@@ -1,166 +1,169 @@
 <ion-header class="no-print">
-  <ion-toolbar color="dark">
+  <ion-toolbar class="camp-toolbar">
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
+    <ion-icon name="document-text-outline" slot="start" 
+              style="font-size:20px; margin:0 8px; color:#fff;"></ion-icon>
     <ion-title>Enterprise Reports</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="printReport()" color="tertiary">
-        <ion-icon slot="start" name="print-outline"></ion-icon> Print / PDF
+      <ion-button (click)="printReport()" fill="outline" color="light">
+        <ion-icon slot="start" name="print-outline"></ion-icon>
+        Print / PDF
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding" color="light">
-  
-  <div class="report-container">
-    
-    <div class="report-header">
+<ion-content color="light">
+  <div class="page-content">
+  <div class="report-container" id="print-area">
+
+    <!-- HEADER -->
+    <div class="report-header camp-card">
       <div class="company-info">
-        <h1 style="margin: 0; font-weight: 800; color: var(--ion-color-primary);">YMCA Camp Tumbleson Lake</h1>
-        <h2 style="margin: 5px 0; font-weight: 400;">Central Warehouse Inventory Audit</h2>
+        <div class="company-logo">
+          <ion-icon name="leaf-outline"></ion-icon>
+        </div>
+        <div>
+          <h1 class="company-name">YMCA Camp Tumbleson Lake</h1>
+          <p class="company-sub">Central Warehouse Inventory Audit</p>
+        </div>
       </div>
       <div class="meta-info">
-        <p><strong>Report ID:</strong> {{ reportId }}</p>
-        <p><strong>Generated:</strong> {{ today | date:'medium' }}</p>
-        <p><strong>Auditor:</strong> {{ auditorName }}</p>
+        <p><span class="meta-label">Report ID</span> {{ reportId }}</p>
+        <p><span class="meta-label">Generated</span> {{ today | date:'medium' }}</p>
+        <p><span class="meta-label">Auditor</span> {{ auditorName }}</p>
       </div>
     </div>
 
-    <ion-grid class="dashboard-grid">
-      <ion-row>
-        <ion-col size="12" size-md="4" size-lg="2">
-          <div class="metric-card">
-            <span class="metric-title">Total Products</span>
-            <span class="metric-value">{{ totalProducts }}</span>
-          </div>
-        </ion-col>
-        <ion-col size="12" size-md="4" size-lg="2">
-          <div class="metric-card">
-            <span class="metric-title">Inventory Value</span>
-            <span class="metric-value">${{ inventoryValue | number:'1.2-2' }}</span>
-          </div>
-        </ion-col>
-        <ion-col size="12" size-md="4" size-lg="2">
-          <div class="metric-card">
-            <span class="metric-title">Est. Profit (40%)</span>
-            <span class="metric-value text-success">${{ estimatedProfit | number:'1.2-2' }}</span>
-          </div>
-        </ion-col>
-        <ion-col size="12" size-md="4" size-lg="2">
-          <div class="metric-card">
-            <span class="metric-title">Weekly Sales</span>
-            <span class="metric-value">{{ weeklySales }}</span>
-          </div>
-        </ion-col>
-        <ion-col size="12" size-md="4" size-lg="2">
-          <div class="metric-card warning-card">
-            <span class="metric-title">Low Stock</span>
-            <span class="metric-value">{{ lowStockCount }}</span>
-          </div>
-        </ion-col>
-        <ion-col size="12" size-md="4" size-lg="2">
-          <div class="metric-card danger-card">
-            <span class="metric-title">Out of Stock</span>
-            <span class="metric-value">{{ outOfStockCount }}</span>
-          </div>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
+    <!-- METRICS -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">Total Products</span>
+        <span class="metric-value">{{ totalProducts }}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Inventory Value</span>
+        <span class="metric-value">${{ inventoryValue | number:'1.2-2' }}</span>
+      </div>
+      <div class="metric-card success-card">
+        <span class="metric-label">Total Revenue</span>
+        <span class="metric-value">${{ estimatedProfit | number:'1.2-2' }}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Total Sales</span>
+        <span class="metric-value">{{ weeklySales }}</span>
+      </div>
+      <div class="metric-card warning-card">
+        <span class="metric-label">Low Stock</span>
+        <span class="metric-value">{{ lowStockCount }}</span>
+      </div>
+      <div class="metric-card danger-card">
+        <span class="metric-label">Out of Stock</span>
+        <span class="metric-value">{{ outOfStockCount }}</span>
+      </div>
+    </div>
 
+    <!-- FILTERS (no se imprimen) -->
     <div class="table-tools no-print">
-      <ion-searchbar 
-        placeholder="Search by name or barcode..." 
-        [(ngModel)]="searchTerm" 
+      <ion-searchbar
+        placeholder="Search by name or barcode..."
+        [(ngModel)]="searchTerm"
         (ionInput)="applyFilters()"
         class="custom-search">
       </ion-searchbar>
-      
       <div class="filters">
-        <ion-select [(ngModel)]="selectedCategory" (ionChange)="applyFilters()" interface="popover" placeholder="Category">
+        <ion-select [(ngModel)]="selectedCategory" (ionChange)="applyFilters()"
+                    interface="popover" placeholder="Category">
           <ion-select-option value="all">All Categories</ion-select-option>
           <ion-select-option value="Snacks">Snacks</ion-select-option>
           <ion-select-option value="Ropa">Apparel</ion-select-option>
-          <ion-select-option value="Souvenirs">Gear</ion-select-option>
+          <ion-select-option value="Souvenirs">Souvenirs</ion-select-option>
         </ion-select>
-
-        <ion-select [(ngModel)]="selectedStatus" (ionChange)="applyFilters()" interface="popover" placeholder="Status">
+        <ion-select [(ngModel)]="selectedStatus" (ionChange)="applyFilters()"
+                    interface="popover" placeholder="Status">
           <ion-select-option value="all">All Status</ion-select-option>
           <ion-select-option value="in-stock">In Stock</ion-select-option>
           <ion-select-option value="low-stock">Low Stock</ion-select-option>
           <ion-select-option value="out-of-stock">Out of Stock</ion-select-option>
         </ion-select>
-
-        <ion-select [(ngModel)]="sortBy" (ionChange)="applyFilters()" interface="popover" placeholder="Sort By">
+        <ion-select [(ngModel)]="sortBy" (ionChange)="applyFilters()"
+                    interface="popover" placeholder="Sort By">
           <ion-select-option value="name">Name (A-Z)</ion-select-option>
-          <ion-select-option value="qty-desc">Qty (High to Low)</ion-select-option>
-          <ion-select-option value="qty-asc">Qty (Low to High)</ion-select-option>
+          <ion-select-option value="qty-desc">Qty (High → Low)</ion-select-option>
+          <ion-select-option value="qty-asc">Qty (Low → High)</ion-select-option>
           <ion-select-option value="value-desc">Total Value</ion-select-option>
         </ion-select>
       </div>
     </div>
 
-    <div class="table-responsive">
-      <table class="enterprise-table">
-        <thead>
-          <tr>
-            <th>Barcode / SKU</th>
-            <th>Product Info</th>
-            <th>Supplier</th>
-            <th>Status</th>
-            <th class="ion-text-right">Unit Price</th>
-            <th class="ion-text-center">Stock</th>
-            <th class="ion-text-right">Total Value</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (product of filteredProducts; track product.id) {
+    <!-- TABLE -->
+    <div class="camp-card" style="padding:0; overflow:hidden;">
+      <div class="table-wrapper">
+        <table class="report-table">
+          <thead>
             <tr>
-              <td class="sku-cell">
-                <ion-icon name="barcode-outline"></ion-icon> 
-                {{ product.id | slice:0:8 | uppercase }}
-              </td>
-              <td>
-                <div class="product-name">{{ product.name }}</div>
-                <div class="product-category">{{ product.category || 'Uncategorized' }}</div>
-              </td>
-              <td class="text-muted">Camp Dist. Inc.</td>
-              <td>
-                <ion-badge [color]="getStockStatus(product).color">
-                  {{ getStockStatus(product).label }}
-                </ion-badge>
-              </td>
-              <td class="ion-text-right">${{ product.price | number:'1.2-2' }}</td>
-              <td class="ion-text-center">
-                <strong>{{ product.stock }}</strong>
-                <div class="min-stock-label">Min: {{ product.minStock || 5 }}</div>
-              </td>
-              <td class="ion-text-right font-weight-bold">
-                ${{ (product.price * product.stock) | number:'1.2-2' }}
-              </td>
+              <th>Barcode / SKU</th>
+              <th>Product</th>
+              <th>Supplier</th>
+              <th>Status</th>
+              <th class="text-right">Unit Price</th>
+              <th class="text-center">Stock</th>
+              <th class="text-right">Total Value</th>
             </tr>
-          } @empty {
-            <tr>
-              <td colspan="7" class="ion-text-center empty-state">
-                No products match your filters.
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (product of filteredProducts; track product.id) {
+              <tr>
+                <td class="td-sku">
+                  <ion-icon name="barcode-outline" class="no-print"></ion-icon>
+                  {{ product.id | slice:0:8 | uppercase }}
+                </td>
+                <td>
+                  <p class="td-name">{{ product.name }}</p>
+                  <p class="td-cat">{{ product.category || 'Uncategorized' }}</p>
+                </td>
+                <td class="td-muted">Camp Dist. Inc.</td>
+                <td>
+                  <span class="status-badge" [ngClass]="'badge-' + getStockStatus(product).id">
+                    {{ getStockStatus(product).label }}
+                  </span>
+                </td>
+                <td class="text-right">${{ product.price | number:'1.2-2' }}</td>
+                <td class="text-center">
+                  <strong>{{ product.stock }}</strong>
+                  <p class="td-min">Min: {{ product.minStock || 5 }}</p>
+                </td>
+                <td class="text-right td-bold">
+                  ${{ (product.price * product.stock) | number:'1.2-2' }}
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="td-empty">
+                  <ion-icon name="cube-outline"></ion-icon>
+                  <p>No products match your filters.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
 
+    <!-- SIGNATURES -->
     <div class="signature-area">
       <div class="signature-box">
-        <div class="line"></div>
+        <div class="sig-line"></div>
         <p>System Administrator</p>
       </div>
       <div class="signature-box">
-        <div class="line"></div>
+        <div class="sig-line"></div>
         <p>Warehouse Manager</p>
       </div>
     </div>
 
+  </div>
   </div>
 </ion-content>

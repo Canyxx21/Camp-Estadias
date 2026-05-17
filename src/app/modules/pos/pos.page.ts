@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
   IonContent, IonHeader, IonTitle, IonToolbar, IonGrid, IonRow, IonCol, 
@@ -6,6 +6,7 @@ import {
   IonIcon, IonList, IonItem, IonLabel, IonBadge, IonFooter, IonButtons, IonMenuButton, ToastController
 } from '@ionic/angular/standalone';
 import { Observable } from 'rxjs';
+import { Firestore, collection, addDoc } from '@angular/fire/firestore';
 
 import { ProductService } from '../../services/product';
 import { Product } from '../../models/product';
@@ -36,6 +37,8 @@ export class PosPage implements OnInit {
   products$!: Observable<Product[]>;
   cart: CartItem[] = [];
 
+  private firestore = inject(Firestore);
+
   constructor(
     private productService: ProductService,
     private toastCtrl: ToastController
@@ -51,14 +54,13 @@ export class PosPage implements OnInit {
     this.products$ = this.productService.getProducts();
   }
 
-  // Helper to show a toast notification
   async showNotification(message: string, color: string, icon: string) {
     const toast = await this.toastCtrl.create({
-      message: message,
+      message,
       duration: 2500,
       position: 'bottom',
-      color: color,
-      icon: icon
+      color,
+      icon
     });
     await toast.present();
   }
@@ -120,6 +122,9 @@ export class PosPage implements OnInit {
     if (this.cart.length === 0) return;
 
     try {
+      const totalPaid = this.totalAmount;
+
+      // 1. Actualizar stock de cada producto
       for (const item of this.cart) {
         const newStock = item.product.stock - item.quantity;
         await this.productService.updateProduct(item.product.id!, { 
@@ -128,10 +133,26 @@ export class PosPage implements OnInit {
         });
       }
 
-      const totalPaid = this.totalAmount;
-      this.clearCart();
+      // 2. Guardar ticket en Firestore
+      const salesRef = collection(this.firestore, 'sales');
+      await addDoc(salesRef, {
+        total: totalPaid,
+        items: this.cart.map(item => ({
+          productId:   item.product.id,
+          productName: item.product.name,
+          quantity:    item.quantity,
+          unitPrice:   item.product.price,
+          subtotal:    item.product.price * item.quantity
+        })),
+        createdAt: new Date()
+      });
 
-      this.showNotification(`Sale completed! Total: $${totalPaid.toFixed(2)}`, 'success', 'checkmark-circle');
+      this.clearCart();
+      this.showNotification(
+        `Sale completed! Total: $${totalPaid.toFixed(2)}`,
+        'success',
+        'checkmark-circle'
+      );
 
     } catch (error) {
       console.error('Error processing sale:', error);
