@@ -24,6 +24,3 @@ A cross-platform inventory management and point-of-sale (POS) application built 
 2. Run `npm install`
 3. Configure environment variables in `src/environments/`
 4. Run `ionic serve` (web), build with Capacitor for Android, or run via `electron/` for desktop.
-
-## Screenshots
-*(Add 2–3 screenshots using sample data only — no real camp records or personal information)*
